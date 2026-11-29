@@ -7,8 +7,8 @@ Use these terms consistently across issues, specs, code, and tests.
 
 `vc-blog` is a single-author technical blog migrated from Hexo to Next.js 16 (App Router) + PostgreSQL (Prisma 7). It has two distinct surfaces backed by one `article` table:
 
-- **Blog Frontend (`src/app/(pages)/`)**: Public, read-only, build-time statically generated (SSG) pages for readers and search engines (`/`, `/page/[page]`, `/article/[yyyy]/[mm]/[dd]/[title]`, `/categories`, `/categories/[name]`, `/about`, plus `/sitemap.xml` and `/rss.xml`).
-- **Admin Console (`src/app/admin/`)**: Authenticated CMS for authoring articles (`/admin/articles`, `/admin/articles/new`, `/admin/articles/edit/[id]`), uploading media to Vercel Blob, and invoking AI assistance (`/admin/api/ai/*`).
+- **Blog Frontend (`src/app/(pages)/`)**: Public, read-only, build-time statically generated (SSG) pages for readers and search engines (`/`, `/page/[page]`, `/article/[yyyy]/[mm]/[dd]/[title]`, `/categories`, `/categories/[name]`, `/about`, plus `/sitemap.xml` and `/rss.xml`). Supports light and dark color schemes (defaulting to OS preference with client-side override; see `ADR-0006`).
+- **Admin Console (`src/app/admin/`)**: Authenticated CMS for authoring articles (`/admin/articles`, `/admin/articles/new`, `/admin/articles/edit/[id]`), uploading media to Vercel Blob, and invoking AI assistance (`/admin/api/ai/*`). Explicitly fixed to light mode (`ADR-0006`).
 
 ## Domain Terms
 

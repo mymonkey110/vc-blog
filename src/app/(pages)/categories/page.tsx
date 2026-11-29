@@ -46,7 +46,7 @@ export default async function CategoriesPage() {
               <Link
                 key={catName}
                 href={`/categories/${encodeURIComponent(catName)}`}
-                className="flex items-center gap-4 bg-surface-light dark:bg-surface-dark px-3 sm:px-4 min-h-12 sm:min-h-14 rounded-lg transition-all hover:bg-surface-subtle-light dark:hover:bg-surface-subtle-dark hover:shadow-sm"
+                className="flex items-center gap-4 border border-border/60 bg-surface/65 px-3 sm:px-4 min-h-12 sm:min-h-14 rounded-lg text-primary-text transition-colors hover:border-link/40 hover:bg-surface hover:text-link"
               >
                 <p className="text-base sm:text-lg font-medium leading-normal font-heading">
                   {catName}

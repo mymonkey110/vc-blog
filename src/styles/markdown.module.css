@@ -1,4 +1,4 @@
-/* Markdown内容样式 - 优化阅读体验 */
+/* Markdown内容样式 - 优化阅读体验（支持浅色纸质与暖炭暗色主题） */
 .markdown-content {
   color: var(--primary-text-color);
   line-height: 1.7;
@@ -36,10 +36,7 @@
   border-bottom: 2px solid var(--border-color);
   padding-bottom: 0.75rem;
   margin-top: 3rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--primary-text-color);
 }
 
 .markdown-content h2 {
@@ -95,36 +92,38 @@
 
 /* 链接样式 - 增强交互体验 */
 .markdown-content a {
-  color: var(--accent-color);
+  color: var(--link-color);
   text-decoration: none;
   font-weight: var(--font-weight-medium);
   border-bottom: 1px solid transparent;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
 }
 
 .markdown-content a:hover {
-  color: #0056b3;
-  border-bottom-color: #0056b3;
-  background: linear-gradient(to bottom, transparent 60%, rgba(0, 123, 255, 0.1) 40%);
+  color: var(--link-hover-color);
+  border-bottom-color: var(--link-hover-color);
+  background: linear-gradient(to bottom, transparent 60%, var(--link-hover-bg) 40%);
 }
 
-/* 代码块样式 - 增强可读性 */
-/* CSS 自定义属性用于代码块主题 */
+/* 代码块样式 - 无论明暗页面均保持深色代码表面 */
 :root {
-  --code-block-bg: #1e1e1e;
   --code-block-color: #d4d4d4;
-  --code-block-border: #333;
   --code-block-border-radius: 8px;
   --code-block-padding: 1.5rem;
   --code-block-margin: 2rem 0;
   --code-block-font-size: var(--font-size-sm);
   --code-block-line-height: var(--line-height-normal);
-  --code-block-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --code-block-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.14), 0 2px 4px -1px rgba(0, 0, 0, 0.08);
 }
 
 /* 代码块容器样式 - 适用于 SyntaxHighlighter 包装器 */
-.markdown-content [data-enhance-code-block="true"] {
+.markdown-content [data-enhance-code-block='true'] {
+  color-scheme: only dark;
+  background: var(--code-block-bg);
+  color: var(--code-block-color);
   margin: var(--code-block-margin);
   border-radius: var(--code-block-border-radius);
   overflow: hidden;
@@ -133,7 +132,8 @@
 }
 
 /* SyntaxHighlighter 内部样式覆盖 */
-.markdown-content [data-enhance-code-block="true"] pre {
+.markdown-content [data-enhance-code-block='true'] pre {
+  color-scheme: only dark;
   margin: 0 !important;
   padding: var(--code-block-padding) !important;
   background: var(--code-block-bg) !important;
@@ -150,7 +150,7 @@
 }
 
 /* 确保代码内容使用正确的字体，但不覆盖语法高亮颜色 */
-.markdown-content [data-enhance-code-block="true"] code {
+.markdown-content [data-enhance-code-block='true'] code {
   font-family: var(--font-family-mono) !important;
   font-size: inherit !important;
   background: transparent !important;
@@ -161,6 +161,7 @@
 
 /* 传统 pre 标签样式（作为后备） */
 .markdown-content pre {
+  color-scheme: only dark;
   background: var(--code-block-bg);
   color: var(--code-block-color); /* Only for fallback pre elements */
   border-radius: var(--code-block-border-radius);
@@ -178,6 +179,7 @@
 
 /* 代码块类样式（用于自定义组件） */
 .codeBlock {
+  color-scheme: only dark;
   background: var(--code-block-bg);
   color: var(--code-block-color);
   border-radius: var(--code-block-border-radius);
@@ -195,9 +197,6 @@
 
 /* 内联代码样式 */
 :root {
-  --inline-code-bg: rgba(0, 0, 0, 0.06);
-  --inline-code-color: #d63384;
-  --inline-code-border: rgba(0, 0, 0, 0.1);
   --inline-code-padding: 0.2rem 0.4rem;
   --inline-code-border-radius: 4px;
   --inline-code-font-size: 0.875em;
@@ -220,7 +219,7 @@
 /* 代码块内的 code 元素不应用内联样式 */
 .markdown-content pre code,
 .codeBlock code,
-.markdown-content [data-enhance-code-block="true"] code {
+.markdown-content [data-enhance-code-block='true'] code {
   background: transparent !important;
   /* DO NOT override color for syntax-highlighted code */
   padding: 0 !important;
@@ -262,16 +261,16 @@
 }
 
 .markdown-content li::marker {
-  color: var(--accent-color);
+  color: var(--link-color);
   font-weight: var(--font-weight-medium);
 }
 
 /* 引用样式 - 增强视觉效果 */
 .markdown-content blockquote {
-  border-left: 4px solid var(--accent-color);
+  border-left: 4px solid var(--link-color);
   padding: 1rem 1.5rem;
   margin: 2rem 0;
-  background: linear-gradient(to right, rgba(0, 123, 255, 0.05), transparent);
+  background: linear-gradient(to right, var(--blockquote-bg), transparent);
   border-radius: 0 8px 8px 0;
   font-style: italic;
   font-weight: var(--font-weight-medium);
@@ -285,7 +284,7 @@
 .markdown-content blockquote::before {
   content: '"';
   font-size: 3rem;
-  color: var(--accent-color);
+  color: var(--link-color);
   opacity: 0.2;
   position: absolute;
   top: -0.5rem;
@@ -293,20 +292,32 @@
   font-family: var(--font-family-heading);
 }
 
-/* 图片样式 - 优化展示效果 */
+/* 图片样式 - 优化展示效果，暗色下轻微降亮护眼，悬停恢复原亮度 */
 .markdown-content img {
   max-width: 100%;
   height: auto;
   border-radius: 8px;
   margin: 2rem 0;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.14), 0 4px 6px -2px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.25s ease;
   border: 1px solid var(--border-color);
 }
 
 .markdown-content img:hover {
   transform: scale(1.02);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.18), 0 10px 10px -5px rgba(0, 0, 0, 0.08);
+}
+
+@container style(--color-scheme: dark) {
+  .markdown-content img {
+    filter: brightness(0.88) contrast(1.03);
+  }
+
+  .markdown-content img:hover {
+    filter: brightness(1) contrast(1);
+  }
 }
 
 /* 图片容器样式 */
@@ -351,7 +362,7 @@
 }
 
 .markdown-content th {
-  background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+  background-color: var(--surface-color);
   font-weight: var(--font-weight-semibold);
   font-family: var(--font-family-heading);
   color: var(--primary-text-color);
@@ -361,17 +372,17 @@
 }
 
 .markdown-content tbody tr {
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .markdown-content tbody tr:nth-child(even) {
-  background-color: rgba(248, 249, 250, 0.5);
+  background-color: var(--table-stripe-bg);
 }
 
 .markdown-content tbody tr:hover {
-  background-color: rgba(0, 123, 255, 0.05);
+  background-color: var(--table-hover-bg);
   transform: translateY(-1px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
 }
 
 .markdown-content tbody tr:last-child td {
@@ -383,11 +394,12 @@
   border: 0;
   height: 2px;
   margin: 3rem 0;
-  background: linear-gradient(to right, 
-    transparent, 
-    rgba(0, 123, 255, 0.3), 
-    rgba(0, 123, 255, 0.5), 
-    rgba(0, 123, 255, 0.3), 
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--hr-accent),
+    var(--link-color),
+    var(--hr-accent),
     transparent
   );
   border-radius: 1px;
@@ -402,9 +414,9 @@
   transform: translate(-50%, -50%);
   width: 20px;
   height: 20px;
-  background: var(--accent-color);
+  background: var(--link-color);
   border-radius: 50%;
-  opacity: 0.1;
+  opacity: 0.14;
 }
 
 /* 代码高亮主题样式 - 增强视觉对比 */
@@ -471,45 +483,27 @@
   .markdown-content p {
     text-indent: 1.5em;
   }
-  
+
   .markdown-content h1 {
     font-size: 1.5rem; /* 24px */
   }
-  
-  @media (min-width: 768px) {
-    .markdown-content h1 {
-      font-size: 1.875rem; /* 30px */
-    }
-  }
-  
+
   .markdown-content h2 {
     font-size: 1.25rem; /* 20px */
   }
-  
-  @media (min-width: 768px) {
-    .markdown-content h2 {
-      font-size: 1.5rem; /* 24px */
-    }
-  }
-  
+
   .markdown-content h3 {
     font-size: 1.125rem; /* 18px */
   }
-  
-  @media (min-width: 768px) {
-    .markdown-content h3 {
-      font-size: 1.25rem; /* 20px */
-    }
-  }
-  
+
   /* 移动设备代码块优化 */
   :root {
     --code-block-padding: 1rem;
     --code-block-margin: 1.5rem 0;
     --code-block-font-size: 0.8125rem; /* 13px */
   }
-  
-  .markdown-content [data-enhance-code-block="true"] pre,
+
+  .markdown-content [data-enhance-code-block='true'] pre,
   .markdown-content pre,
   .codeBlock {
     padding: var(--code-block-padding) !important;
@@ -522,7 +516,7 @@
     word-wrap: break-word;
     overflow-wrap: break-word;
   }
-  
+
   /* 移动设备内联代码优化 */
   .markdown-content code {
     font-size: 0.8125em; /* 相对于移动设备基础字体大小 */
@@ -538,8 +532,8 @@
     --code-block-margin: 1rem 0;
     --code-block-font-size: 0.75rem; /* 12px */
   }
-  
-  .markdown-content [data-enhance-code-block="true"] pre,
+
+  .markdown-content [data-enhance-code-block='true'] pre,
   .markdown-content pre,
   .codeBlock {
     border-radius: 6px;

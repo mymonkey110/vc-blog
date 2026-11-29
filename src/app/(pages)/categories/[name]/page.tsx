@@ -75,7 +75,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ name:
         <div className="space-y-10">
           {sortedYears.map((year) => (
             <div key={year} className="relative space-y-4">
-              <h2 className="sticky top-0 text-xl font-bold bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm py-2 z-10 font-heading">
+              <h2 className="sticky top-0 text-xl font-bold bg-background/85 backdrop-blur-sm py-2 z-10 font-heading text-primary-text">
                 {year}
               </h2>
               <div className="space-y-3 pl-5 border-l-2 border-border">
@@ -83,7 +83,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ name:
                   <Link
                     key={article.id}
                     href={`/article/${article.createdAt.getUTCFullYear()}/${String(article.createdAt.getUTCMonth() + 1).padStart(2, '0')}/${String(article.createdAt.getUTCDate()).padStart(2, '0')}/${article.slug || ''}`}
-                    className="flex flex-wrap items-baseline gap-x-4 py-2 transition-colors hover:text-primary dark:hover:text-primary"
+                    className="flex flex-wrap items-baseline gap-x-4 py-2 text-primary-text transition-colors hover:text-link"
                   >
                     <p className="text-base font-medium leading-normal grow font-heading">
                       {article.title}

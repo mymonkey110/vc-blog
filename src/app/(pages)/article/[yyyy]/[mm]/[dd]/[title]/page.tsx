@@ -141,7 +141,7 @@ export default async function Page({
 
         {article.description && (
           <div
-            className="mb-6 sm:mb-8 text-base sm:text-lg font-body text-secondary-text border-l-4 border-accent/20 pl-3 sm:pl-4 italic"
+            className="mb-6 sm:mb-8 text-base sm:text-lg font-body text-secondary-text border-l-4 border-link/40 pl-3 sm:pl-4 italic"
             style={{
               fontFamily:
                 'SF Pro Text, Helvetica Neue, Helvetica, Arial, PingFang SC, Hiragino Sans GB, Microsoft YaHei, 微软雅黑, WenQuanYi Micro Hei, sans-serif',

@@ -1,4 +1,4 @@
-/* 全局样式文件 — 修行码农（温润纸质技术刊物风格） */
+/* 全局样式文件 — 修行码农（温润纸质技术刊物 × 暖炭墨纸暗色主题） */
 
 @tailwind base;
 @tailwind components;
@@ -6,7 +6,53 @@
 
 @layer base {
   :root {
-    /* 温润纸质刊物核心色板（与 shadcn/ui 变量统一） */
+    /* 自动适配系统明暗偏好（严禁硬编码为单一模式） */
+    color-scheme: light dark;
+    --color-scheme: light;
+
+    /* 原始明/暗色值（便于 light-dark() 与 prefers-color-scheme 回退复用） */
+    --bg-light: #faf8f5;
+    --bg-dark: #161614;
+    --surface-light: #f2efe9;
+    --surface-dark: #201f1c;
+    --border-hex-light: #e5dfd5;
+    --border-hex-dark: #32302b;
+    --primary-text-light: #1e242b;
+    --primary-text-dark: #e6e2da;
+    --secondary-text-light: #5a564f;
+    --secondary-text-dark: #a6a095;
+    --link-light: #1e4e79;
+    --link-dark: #79b0e3;
+    --link-hover-light: #133654;
+    --link-hover-dark: #9cc5eb;
+    --link-hover-bg-light: rgba(30, 78, 121, 0.1);
+    --link-hover-bg-dark: rgba(121, 176, 227, 0.16);
+    --selection-bg-light: rgba(30, 78, 121, 0.16);
+    --selection-bg-dark: rgba(121, 176, 227, 0.28);
+    --scrollbar-thumb-light: #a89f91;
+    --scrollbar-thumb-dark: #6b665d;
+    --inline-code-bg-light: rgba(30, 36, 43, 0.06);
+    --inline-code-bg-dark: rgba(230, 226, 218, 0.09);
+    --inline-code-color-light: #b52b65;
+    --inline-code-color-dark: #e8879e;
+    --inline-code-border-light: rgba(30, 36, 43, 0.1);
+    --inline-code-border-dark: rgba(230, 226, 218, 0.14);
+    --code-block-bg-light: #1e1e1e;
+    --code-block-bg-dark: #10100e;
+    --code-block-border-light: #333333;
+    --code-block-border-dark: #34322d;
+    --blockquote-bg-light: rgba(30, 78, 121, 0.05);
+    --blockquote-bg-dark: rgba(121, 176, 227, 0.08);
+    --table-stripe-bg-light: rgba(242, 239, 233, 0.55);
+    --table-stripe-bg-dark: rgba(32, 31, 28, 0.65);
+    --table-hover-bg-light: rgba(30, 78, 121, 0.06);
+    --table-hover-bg-dark: rgba(121, 176, 227, 0.1);
+    --hr-accent-light: rgba(30, 78, 121, 0.35);
+    --hr-accent-dark: rgba(121, 176, 227, 0.4);
+    --license-accent-light: #c53030;
+    --license-accent-dark: #e07060;
+
+    /* 温润纸质刊物核心色板（shadcn/ui HSL 通道变量，支持 Tailwind 透明度修饰符） */
     --background: 36 33% 97%; /* #FAF8F5 象牙纸底色 */
     --foreground: 212 18% 14%; /* #1E242B 深炭墨色 */
     --card: 40 38% 98%; /* #FDFBF7 柔和纸面卡片 */
@@ -33,15 +79,28 @@
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
 
-    /* 博客语义色变量（兼容 markdown.module.css 与前台页面） */
-    --background-color: #faf8f5;
-    --surface-color: #f2efe9;
-    --border-color: #e5dfd5;
-    --primary-text-color: #1e242b;
-    --secondary-text-color: #5a564f;
-    --link-color: #1e4e79;
-    --link-hover-color: #133654;
-    --accent-color: #1e4e79;
+    /* 博客语义色变量（默认浅色，回退给不支持 light-dark() 的浏览器） */
+    --background-color: var(--bg-light);
+    --surface-color: var(--surface-light);
+    --border-color: var(--border-hex-light);
+    --primary-text-color: var(--primary-text-light);
+    --secondary-text-color: var(--secondary-text-light);
+    --link-color: var(--link-light);
+    --link-hover-color: var(--link-hover-light);
+    --link-hover-bg: var(--link-hover-bg-light);
+    --accent-color: var(--link-light);
+    --selection-bg: var(--selection-bg-light);
+    --scrollbar-thumb: var(--scrollbar-thumb-light);
+    --inline-code-bg: var(--inline-code-bg-light);
+    --inline-code-color: var(--inline-code-color-light);
+    --inline-code-border: var(--inline-code-border-light);
+    --code-block-bg: var(--code-block-bg-light);
+    --code-block-border: var(--code-block-border-light);
+    --blockquote-bg: var(--blockquote-bg-light);
+    --table-stripe-bg: var(--table-stripe-bg-light);
+    --table-hover-bg: var(--table-hover-bg-light);
+    --hr-accent: var(--hr-accent-light);
+    --license-accent: var(--license-accent-light);
 
     /* 字体系统变量 — 系统优先，避免 Windows 粗锯齿 SimSun */
     --font-family-heading: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', Georgia,
@@ -86,31 +145,236 @@
     --letter-spacing-widest: 0.08em;
   }
 
+  /* 系统暗色偏好回退（无 JS 或不支持 light-dark() 时生效） */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-scheme: dark;
+
+      /* 暖炭墨纸暗色 HSL 通道变量 */
+      --background: 60 5% 8%; /* #161614 暖深炭纸底 */
+      --foreground: 40 19% 88%; /* #E6E2DA 柔和暖米白墨字 */
+      --card: 45 8% 10%; /* #1C1B18 柔和暗色纸面卡片 */
+      --card-foreground: 40 19% 88%;
+      --popover: 45 7% 12%; /* #201F1C */
+      --popover-foreground: 40 19% 88%;
+      --primary: 40 19% 88%;
+      --primary-foreground: 60 5% 8%;
+      --secondary: 45 7% 12%; /* #201F1C 暖石深表面 */
+      --secondary-foreground: 40 19% 88%;
+      --muted: 45 7% 12%;
+      --muted-foreground: 39 10% 62%; /* #A6A095 暖灰次级墨色（≥6.9:1） */
+      --accent: 45 7% 14%;
+      --accent-foreground: 40 19% 88%;
+      --destructive: 0 62% 45%;
+      --destructive-foreground: 40 19% 95%;
+      --border: 43 8% 18%; /* #32302B 暖炭分割线 */
+      --input: 43 8% 18%;
+      --ring: 209 65% 68%; /* #79B0E3 提亮靛蓝焦点环 */
+      --chart-1: 220 70% 55%;
+      --chart-2: 160 60% 48%;
+      --chart-3: 30 80% 58%;
+      --chart-4: 280 65% 65%;
+      --chart-5: 340 75% 60%;
+
+      --background-color: var(--bg-dark);
+      --surface-color: var(--surface-dark);
+      --border-color: var(--border-hex-dark);
+      --primary-text-color: var(--primary-text-dark);
+      --secondary-text-color: var(--secondary-text-dark);
+      --link-color: var(--link-dark);
+      --link-hover-color: var(--link-hover-dark);
+      --link-hover-bg: var(--link-hover-bg-dark);
+      --accent-color: var(--link-dark);
+      --selection-bg: var(--selection-bg-dark);
+      --scrollbar-thumb: var(--scrollbar-thumb-dark);
+      --inline-code-bg: var(--inline-code-bg-dark);
+      --inline-code-color: var(--inline-code-color-dark);
+      --inline-code-border: var(--inline-code-border-dark);
+      --code-block-bg: var(--code-block-bg-dark);
+      --code-block-border: var(--code-block-border-dark);
+      --blockquote-bg: var(--blockquote-bg-dark);
+      --table-stripe-bg: var(--table-stripe-bg-dark);
+      --table-hover-bg: var(--table-hover-bg-dark);
+      --hr-accent: var(--hr-accent-dark);
+      --license-accent: var(--license-accent-dark);
+    }
+  }
+
+  /* 将 <meta name="color-scheme"> 手动覆盖映射回 :root 级联 */
+  :root:has(> head > meta[name='color-scheme'][content='dark']),
   .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+    color-scheme: dark;
+    --color-scheme: dark;
+
+    --background: 60 5% 8%;
+    --foreground: 40 19% 88%;
+    --card: 45 8% 10%;
+    --card-foreground: 40 19% 88%;
+    --popover: 45 7% 12%;
+    --popover-foreground: 40 19% 88%;
+    --primary: 40 19% 88%;
+    --primary-foreground: 60 5% 8%;
+    --secondary: 45 7% 12%;
+    --secondary-foreground: 40 19% 88%;
+    --muted: 45 7% 12%;
+    --muted-foreground: 39 10% 62%;
+    --accent: 45 7% 14%;
+    --accent-foreground: 40 19% 88%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 40 19% 95%;
+    --border: 43 8% 18%;
+    --input: 43 8% 18%;
+    --ring: 209 65% 68%;
+    --chart-1: 220 70% 55%;
+    --chart-2: 160 60% 48%;
+    --chart-3: 30 80% 58%;
+    --chart-4: 280 65% 65%;
+    --chart-5: 340 75% 60%;
+
+    --background-color: var(--bg-dark);
+    --surface-color: var(--surface-dark);
+    --border-color: var(--border-hex-dark);
+    --primary-text-color: var(--primary-text-dark);
+    --secondary-text-color: var(--secondary-text-dark);
+    --link-color: var(--link-dark);
+    --link-hover-color: var(--link-hover-dark);
+    --link-hover-bg: var(--link-hover-bg-dark);
+    --accent-color: var(--link-dark);
+    --selection-bg: var(--selection-bg-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+    --inline-code-bg: var(--inline-code-bg-dark);
+    --inline-code-color: var(--inline-code-color-dark);
+    --inline-code-border: var(--inline-code-border-dark);
+    --code-block-bg: var(--code-block-bg-dark);
+    --code-block-border: var(--code-block-border-dark);
+    --blockquote-bg: var(--blockquote-bg-dark);
+    --table-stripe-bg: var(--table-stripe-bg-dark);
+    --table-hover-bg: var(--table-hover-bg-dark);
+    --hr-accent: var(--hr-accent-dark);
+    --license-accent: var(--license-accent-dark);
+  }
+
+  :root:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+    --color-scheme: light;
+
+    --background: 36 33% 97%;
+    --foreground: 212 18% 14%;
+    --card: 40 38% 98%;
+    --card-foreground: 212 18% 14%;
+    --popover: 40 38% 98%;
+    --popover-foreground: 212 18% 14%;
+    --primary: 212 18% 14%;
+    --primary-foreground: 36 33% 97%;
+    --secondary: 39 27% 93%;
+    --secondary-foreground: 212 18% 14%;
+    --muted: 39 27% 93%;
+    --muted-foreground: 38 7% 33%;
+    --accent: 39 27% 93%;
+    --accent-foreground: 212 18% 14%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --border: 37 22% 87%;
+    --input: 37 22% 87%;
+    --ring: 208 60% 30%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+
+    --background-color: var(--bg-light);
+    --surface-color: var(--surface-light);
+    --border-color: var(--border-hex-light);
+    --primary-text-color: var(--primary-text-light);
+    --secondary-text-color: var(--secondary-text-light);
+    --link-color: var(--link-light);
+    --link-hover-color: var(--link-hover-light);
+    --link-hover-bg: var(--link-hover-bg-light);
+    --accent-color: var(--link-light);
+    --selection-bg: var(--selection-bg-light);
+    --scrollbar-thumb: var(--scrollbar-thumb-light);
+    --inline-code-bg: var(--inline-code-bg-light);
+    --inline-code-color: var(--inline-code-color-light);
+    --inline-code-border: var(--inline-code-border-light);
+    --code-block-bg: var(--code-block-bg-light);
+    --code-block-border: var(--code-block-border-light);
+    --blockquote-bg: var(--blockquote-bg-light);
+    --table-stripe-bg: var(--table-stripe-bg-light);
+    --table-hover-bg: var(--table-hover-bg-light);
+    --hr-accent: var(--hr-accent-light);
+    --license-accent: var(--license-accent-light);
+  }
+
+  /* 现代浏览器使用 light-dark() 自动按当前元素的 color-scheme 动态解析颜色 */
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --background-color: light-dark(var(--bg-light), var(--bg-dark));
+      --surface-color: light-dark(var(--surface-light), var(--surface-dark));
+      --border-color: light-dark(var(--border-hex-light), var(--border-hex-dark));
+      --primary-text-color: light-dark(var(--primary-text-light), var(--primary-text-dark));
+      --secondary-text-color: light-dark(var(--secondary-text-light), var(--secondary-text-dark));
+      --link-color: light-dark(var(--link-light), var(--link-dark));
+      --link-hover-color: light-dark(var(--link-hover-light), var(--link-hover-dark));
+      --link-hover-bg: light-dark(var(--link-hover-bg-light), var(--link-hover-bg-dark));
+      --accent-color: light-dark(var(--link-light), var(--link-dark));
+      --selection-bg: light-dark(var(--selection-bg-light), var(--selection-bg-dark));
+      --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+      --inline-code-bg: light-dark(var(--inline-code-bg-light), var(--inline-code-bg-dark));
+      --inline-code-color: light-dark(var(--inline-code-color-light), var(--inline-code-color-dark));
+      --inline-code-border: light-dark(
+        var(--inline-code-border-light),
+        var(--inline-code-border-dark)
+      );
+      --code-block-bg: light-dark(var(--code-block-bg-light), var(--code-block-bg-dark));
+      --code-block-border: light-dark(
+        var(--code-block-border-light),
+        var(--code-block-border-dark)
+      );
+      --blockquote-bg: light-dark(var(--blockquote-bg-light), var(--blockquote-bg-dark));
+      --table-stripe-bg: light-dark(var(--table-stripe-bg-light), var(--table-stripe-bg-dark));
+      --table-hover-bg: light-dark(var(--table-hover-bg-light), var(--table-hover-bg-dark));
+      --hr-accent: light-dark(var(--hr-accent-light), var(--hr-accent-dark));
+      --license-accent: light-dark(var(--license-accent-light), var(--license-accent-dark));
+    }
+  }
+
+  /* Admin Console 显式浅色隔离作用域（见 ADR-0006） */
+  .admin-light-scope {
+    color-scheme: only light;
+    --color-scheme: light;
+    --background: 36 33% 97%;
+    --foreground: 212 18% 14%;
+    --card: 40 38% 98%;
+    --card-foreground: 212 18% 14%;
+    --popover: 40 38% 98%;
+    --popover-foreground: 212 18% 14%;
+    --primary: 212 18% 14%;
+    --primary-foreground: 36 33% 97%;
+    --secondary: 39 27% 93%;
+    --secondary-foreground: 212 18% 14%;
+    --muted: 39 27% 93%;
+    --muted-foreground: 38 7% 33%;
+    --accent: 39 27% 93%;
+    --accent-foreground: 212 18% 14%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 37 22% 87%;
+    --input: 37 22% 87%;
+    --ring: 208 60% 30%;
+    --background-color: var(--bg-light);
+    --surface-color: var(--surface-light);
+    --border-color: var(--border-hex-light);
+    --primary-text-color: var(--primary-text-light);
+    --secondary-text-color: var(--secondary-text-light);
+    --link-color: var(--link-light);
+    --link-hover-color: var(--link-hover-light);
+    --accent-color: var(--link-light);
+    background-color: var(--background-color);
+    /* 重新声明可继承的颜色属性，避免继承祖先已求值的 light-dark() 暗色结果 */
+    color: var(--primary-text-color);
+    caret-color: var(--link-color);
+    accent-color: var(--link-color);
   }
 
   * {
@@ -122,7 +386,24 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    scrollbar-color: #d2c9bc transparent;
+    accent-color: var(--link-color);
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    html::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    html::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 9999px;
+    }
+
+    html::-webkit-scrollbar-track {
+      background: transparent;
+    }
   }
 
   body {
@@ -136,7 +417,7 @@
   }
 
   ::selection {
-    background-color: rgba(30, 78, 121, 0.16);
+    background-color: var(--selection-bg);
     color: var(--primary-text-color);
   }
 
@@ -156,6 +437,41 @@
     outline-offset: 2px;
     border-radius: 4px;
   }
+}
+
+/* 主题切换控件专用可见性分支（关键分支不使用 @container style()，保证全浏览器无闪烁） */
+.theme-only-dark {
+  display: none;
+}
+
+.theme-only-light {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme-only-dark {
+    display: inline-flex;
+  }
+
+  .theme-only-light {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) .theme-only-dark {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) .theme-only-light {
+  display: none;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) .theme-only-dark {
+  display: none;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) .theme-only-light {
+  display: inline-flex;
 }
 
 @layer utilities {

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Folder, Home, Menu, Rss, User, X } from 'lucide-react';
 import ActiveLink from '@/components/ActiveLink';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const NAV_ITEMS = [
   { href: '/', label: '首页', icon: Home },
@@ -60,23 +61,27 @@ export default function NavigationBar() {
             <Rss className="size-4" strokeWidth={1.75} aria-hidden="true" />
             <span>RSS</span>
           </a>
+          <ThemeToggle />
         </nav>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-          className="md:hidden inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-primary-text transition-colors hover:bg-surface hover:text-link"
-          aria-expanded={isMobileMenuOpen}
-          aria-controls="mobile-nav"
-          aria-label={isMobileMenuOpen ? '关闭导航菜单' : '打开导航菜单'}
-        >
-          {isMobileMenuOpen ? (
-            <X className="size-5" strokeWidth={1.75} aria-hidden="true" />
-          ) : (
-            <Menu className="size-5" strokeWidth={1.75} aria-hidden="true" />
-          )}
-        </button>
+        {/* Mobile Actions */}
+        <div className="md:hidden flex items-center gap-1">
+          <ThemeToggle className="text-primary-text" />
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-primary-text transition-colors hover:bg-surface hover:text-link"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-nav"
+            aria-label={isMobileMenuOpen ? '关闭导航菜单' : '打开导航菜单'}
+          >
+            {isMobileMenuOpen ? (
+              <X className="size-5" strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <Menu className="size-5" strokeWidth={1.75} aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Navigation Drawer */}

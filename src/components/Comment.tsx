@@ -1,8 +1,13 @@
 'use client';
 
-import dayjs from 'dayjs';
+import { useEffect, useRef, useState } from 'react';
 import { DiscussionEmbed } from 'disqus-react';
 import { usePathname } from 'next/navigation';
+import {
+  getEffectiveColorScheme,
+  subscribeColorSchemeChange,
+  type ResolvedColorScheme,
+} from '@/lib/color-scheme';
 
 interface CommentProps {
   title: string;
@@ -12,6 +17,21 @@ export default function Comment({ title }: CommentProps) {
   const disqusShortname = process.env.NEXT_PUBLIC_DISQUS_SHORTNAME;
   const domain = process.env.NEXT_PUBLIC_DOMAIN;
   const pathname = usePathname();
+  const [themeRevision, setThemeRevision] = useState(0);
+  const currentSchemeRef = useRef<ResolvedColorScheme | null>(null);
+
+  useEffect(() => {
+    currentSchemeRef.current = getEffectiveColorScheme();
+
+    return subscribeColorSchemeChange((nextScheme) => {
+      if (currentSchemeRef.current !== null && nextScheme !== currentSchemeRef.current) {
+        currentSchemeRef.current = nextScheme;
+        setThemeRevision((rev) => rev + 1);
+      } else {
+        currentSchemeRef.current = nextScheme;
+      }
+    });
+  }, []);
 
   if (!disqusShortname || !domain) {
     return (
@@ -39,7 +59,7 @@ export default function Comment({ title }: CommentProps) {
 
   return (
     <div className="mt-4">
-      <DiscussionEmbed shortname={disqusShortname} config={disqusConfig} />
+      <DiscussionEmbed key={themeRevision} shortname={disqusShortname} config={disqusConfig} />
     </div>
   );
 }

@@ -1,10 +1,10 @@
-/* Markdown内容样式 - 优化阅读体验（支持浅色纸质与暖炭暗色主题） */
+/* Markdown 内容样式 — 温润纸质技术刊物 × 暖炭墨纸暗色主题 */
 .markdown-content {
   color: var(--primary-text-color);
-  line-height: 1.7;
-  font-size: 1.0625rem; /* 17px - 优化阅读体验 */
+  line-height: 1.8;
+  font-size: 1.0625rem; /* 17px */
   font-weight: 400;
-  letter-spacing: 0.01em; /* 轻微增加字间距 */
+  letter-spacing: 0.01em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -12,7 +12,7 @@
   overflow-wrap: break-word;
 }
 
-/* 标题样式系统 - 增强视觉层次 */
+/* 标题样式系统 — 留白上宽下窄，建立清晰的刊物层级 */
 .markdown-content h1,
 .markdown-content h2,
 .markdown-content h3,
@@ -23,103 +23,149 @@
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
   letter-spacing: var(--letter-spacing-tight);
-  margin-top: 2.5rem;
-  margin-bottom: 1.5rem;
   color: var(--primary-text-color);
+  text-wrap: balance;
+  scroll-margin-top: 2rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .markdown-content h1 {
-  font-size: var(--font-size-4xl);
+  font-size: var(--font-size-4xl); /* 36px */
   font-weight: var(--font-weight-bold);
-  border-bottom: 2px solid var(--border-color);
-  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.625rem;
   margin-top: 3rem;
-  color: var(--primary-text-color);
+  margin-bottom: 1.25rem;
 }
 
 .markdown-content h2 {
-  font-size: var(--font-size-3xl);
+  font-size: 1.8125rem; /* 29px */
   font-weight: var(--font-weight-bold);
   border-bottom: 1px solid var(--border-color);
   padding-bottom: 0.5rem;
-  margin-top: 2.5rem;
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
 }
 
 .markdown-content h3 {
-  font-size: var(--font-size-2xl);
+  font-size: 1.4375rem; /* 23px */
   font-weight: var(--font-weight-semibold);
-  margin-top: 2rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin-top: 2.125rem;
+  margin-bottom: 0.75rem;
 }
 
 .markdown-content h4 {
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xl); /* 20px */
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
   margin-top: 1.75rem;
+  margin-bottom: 0.625rem;
 }
 
 .markdown-content h5 {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-lg); /* 18px */
   font-weight: var(--font-weight-medium);
   color: var(--secondary-text-color);
   margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .markdown-content h6 {
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-base); /* 16px */
   font-weight: var(--font-weight-medium);
   color: var(--secondary-text-color);
-  font-style: italic;
   margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
 }
 
-/* 段落样式 - 优化阅读体验 */
+.markdown-content > :first-child {
+  margin-top: 0;
+}
+
+.headingWithAnchor {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.markdown-content a.headingAnchor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 4px;
+  color: var(--secondary-text-color);
+  text-decoration: none;
+  border-bottom: none;
+  background: transparent;
+  opacity: 0;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.headingWithAnchor:hover a.headingAnchor,
+.markdown-content a.headingAnchor:focus-visible {
+  opacity: 1;
+}
+
+.markdown-content a.headingAnchor:hover {
+  color: var(--link-color);
+  background: var(--surface-color);
+  border-bottom: none;
+}
+
+/* 段落样式 — 中英混排左对齐，消除 justify 河道与双重段落标记 */
 .markdown-content p {
-  margin: 1.5rem 0;
-  line-height: 1.7;
-  font-size: 1.0625rem; /* 17px - 保持一致 */
+  margin: 1.25rem 0;
+  line-height: 1.8;
+  font-size: 1.0625rem; /* 17px */
   font-weight: 400;
   letter-spacing: 0.01em;
   color: var(--primary-text-color);
-  text-align: justify;
-  text-justify: inter-ideograph; /* 优化中文两端对齐 */
+  text-align: left;
+  text-wrap: pretty;
   word-break: break-word;
   overflow-wrap: break-word;
   orphans: 2;
   widows: 2;
 }
 
-/* 链接样式 - 增强交互体验 */
+/* 正文链接 — 静止态保留柔和细下划线（满足 WCAG 1.4.1，不单靠颜色区分） */
 .markdown-content a {
   color: var(--link-color);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: var(--hr-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
   font-weight: var(--font-weight-medium);
-  border-bottom: 1px solid transparent;
-  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
-    background 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    text-decoration-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .markdown-content a:hover {
   color: var(--link-hover-color);
-  border-bottom-color: var(--link-hover-color);
-  background: linear-gradient(to bottom, transparent 60%, var(--link-hover-bg) 40%);
+  text-decoration-color: var(--link-hover-color);
+  background-color: var(--link-hover-bg);
+  border-radius: 4px;
 }
 
-/* 代码块样式 - 无论明暗页面均保持深色代码表面 */
+/* 代码块样式 — 无论明暗页面均保持深色墨曜表面（The Always-Dark Code Canvas Rule） */
 :root {
   --code-block-color: #d4d4d4;
   --code-block-border-radius: 8px;
-  --code-block-padding: 1.5rem;
-  --code-block-margin: 2rem 0;
+  --code-block-padding: 1.125rem 1.25rem;
+  --code-block-margin: 1.75rem 0;
   --code-block-font-size: var(--font-size-sm);
-  --code-block-line-height: var(--line-height-normal);
+  --code-block-line-height: 1.65;
   --code-block-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.14), 0 2px 4px -1px rgba(0, 0, 0, 0.08);
 }
 
-/* 代码块容器样式 - 适用于 SyntaxHighlighter 包装器 */
+.codeBlockContainer,
 .markdown-content [data-enhance-code-block='true'] {
   color-scheme: only dark;
   background: var(--code-block-bg);
@@ -131,13 +177,32 @@
   border: 1px solid var(--code-block-border);
 }
 
-/* SyntaxHighlighter 内部样式覆盖 */
-.markdown-content [data-enhance-code-block='true'] pre {
+.codeBlockHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.375rem 0.625rem 0.375rem 1rem;
+  border-bottom: 1px solid var(--code-block-border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.codeBlockLang {
+  font-family: var(--font-family-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #a6a095;
+  user-select: none;
+}
+
+/* SyntaxHighlighter 内部 pre 与无语言回退 pre 统一排布 */
+.markdown-content [data-enhance-code-block='true'] pre,
+.plainCodePre {
   color-scheme: only dark;
   margin: 0 !important;
   padding: var(--code-block-padding) !important;
   background: var(--code-block-bg) !important;
-  /* DO NOT override color - let syntax highlighter handle token colors */
   font-family: var(--font-family-mono) !important;
   font-size: var(--code-block-font-size) !important;
   line-height: var(--code-block-line-height) !important;
@@ -145,40 +210,30 @@
   border: none !important;
   box-shadow: none !important;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* 确保代码内容使用正确的字体，但不覆盖语法高亮颜色 */
+.plainCodePre {
+  color: var(--code-block-color);
+}
+
 .markdown-content [data-enhance-code-block='true'] code {
   font-family: var(--font-family-mono) !important;
   font-size: inherit !important;
   background: transparent !important;
-  /* DO NOT override color - let syntax highlighter handle token colors */
   padding: 0 !important;
   border: none !important;
+  font-weight: inherit !important;
 }
 
-/* 传统 pre 标签样式（作为后备） */
-.markdown-content pre {
-  color-scheme: only dark;
-  background: var(--code-block-bg);
-  color: var(--code-block-color); /* Only for fallback pre elements */
-  border-radius: var(--code-block-border-radius);
-  padding: var(--code-block-padding);
-  overflow-x: auto;
-  margin: var(--code-block-margin);
-  font-family: var(--font-family-mono);
-  font-size: var(--code-block-font-size);
-  line-height: var(--code-block-line-height);
-  border: 1px solid var(--code-block-border);
-  box-shadow: var(--code-block-shadow);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+.plainCode {
+  color: var(--code-block-color) !important;
 }
 
-/* 代码块类样式（用于自定义组件） */
-.codeBlock {
+/* 传统裸 pre 后备样式 */
+.markdown-content > pre {
   color-scheme: only dark;
   background: var(--code-block-bg);
   color: var(--code-block-color);
@@ -191,18 +246,15 @@
   line-height: var(--code-block-line-height);
   border: 1px solid var(--code-block-border);
   box-shadow: var(--code-block-shadow);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 /* 内联代码样式 */
 :root {
-  --inline-code-padding: 0.2rem 0.4rem;
+  --inline-code-padding: 0.14rem 0.38rem;
   --inline-code-border-radius: 4px;
   --inline-code-font-size: 0.875em;
 }
 
-.markdown-content code,
 .inline-code {
   background: var(--inline-code-bg);
   color: var(--inline-code-color);
@@ -216,30 +268,13 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* 代码块内的 code 元素不应用内联样式 */
-.markdown-content pre code,
-.codeBlock code,
-.markdown-content [data-enhance-code-block='true'] code {
-  background: transparent !important;
-  /* DO NOT override color for syntax-highlighted code */
-  padding: 0 !important;
-  border: none !important;
-  font-size: inherit !important;
-  font-weight: inherit !important;
-}
-
-/* Only apply default color to fallback pre code elements */
-.markdown-content pre:not([data-enhance-code-block]) code {
-  color: inherit !important;
-}
-
-/* 列表样式 - 优化间距和可读性 */
+/* 列表样式 */
 .markdown-content ul,
 .markdown-content ol {
-  margin: 1.5rem 0;
-  padding-left: 2rem;
-  line-height: 1.7;
-  font-size: 1.0625rem; /* 17px - 保持一致 */
+  margin: 1.25rem 0;
+  padding-left: 1.75rem;
+  line-height: 1.8;
+  font-size: 1.0625rem;
 }
 
 .markdown-content ul {
@@ -251,13 +286,17 @@
 }
 
 .markdown-content li {
-  margin: 0.75rem 0;
-  line-height: 1.7;
-  font-size: 1.0625rem; /* 17px - 保持一致 */
+  margin: 0.5rem 0;
+  line-height: 1.8;
+  font-size: 1.0625rem;
   letter-spacing: 0.01em;
   word-break: break-word;
   overflow-wrap: break-word;
   color: var(--primary-text-color);
+}
+
+.markdown-content li > p {
+  margin: 0.5rem 0;
 }
 
 .markdown-content li::marker {
@@ -265,114 +304,106 @@
   font-weight: var(--font-weight-medium);
 }
 
-/* 引用样式 - 增强视觉效果 */
+/* 引用样式 — 干净的 4px 钢笔靛蓝竖线与柔和纸面底色，去除中文伪斜体与重叠大引号 */
 .markdown-content blockquote {
   border-left: 4px solid var(--link-color);
-  padding: 1rem 1.5rem;
-  margin: 2rem 0;
-  background: linear-gradient(to right, var(--blockquote-bg), transparent);
+  padding: 0.875rem 1.25rem;
+  margin: 1.75rem 0;
+  background: var(--blockquote-bg);
   border-radius: 0 8px 8px 0;
-  font-style: italic;
-  font-weight: var(--font-weight-medium);
-  line-height: 1.6;
+  font-style: normal;
+  font-weight: var(--font-weight-normal);
+  line-height: 1.75;
   font-size: 1rem;
-  letter-spacing: 0.01em;
   color: var(--secondary-text-color);
-  position: relative;
 }
 
-.markdown-content blockquote::before {
-  content: '"';
-  font-size: 3rem;
-  color: var(--link-color);
-  opacity: 0.2;
-  position: absolute;
-  top: -0.5rem;
-  left: 0.5rem;
-  font-family: var(--font-family-heading);
+.markdown-content blockquote p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  color: var(--secondary-text-color);
 }
 
-/* 图片样式 - 优化展示效果，暗色下轻微降亮护眼，悬停恢复原亮度 */
-.markdown-content img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-  margin: 2rem 0;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.14), 0 4px 6px -2px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    filter 0.25s ease;
-  border: 1px solid var(--border-color);
+.markdown-content blockquote p:first-child {
+  margin-top: 0;
 }
 
-.markdown-content img:hover {
-  transform: scale(1.02);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.18), 0 10px 10px -5px rgba(0, 0, 0, 0.08);
+.markdown-content blockquote p:last-child {
+  margin-bottom: 0;
 }
 
-@container style(--color-scheme: dark) {
-  .markdown-content img {
-    filter: brightness(0.88) contrast(1.03);
+/* 暗色模式下图片轻微降亮护眼，悬停恢复原亮度（严格对齐 globals.css 选择器策略） */
+@media (prefers-color-scheme: dark) {
+  .markdown-content figure img {
+    filter: brightness(0.9) contrast(1.03);
+    transition: filter 0.2s ease;
   }
 
-  .markdown-content img:hover {
+  .markdown-content figure img:hover {
     filter: brightness(1) contrast(1);
   }
 }
 
-/* 图片容器样式 */
-.markdown-content figure {
-  margin: 2.5rem 0;
-  text-align: center;
+:global(:root:has(> head > meta[name='color-scheme'][content='dark'])) .markdown-content figure img,
+:global(.dark) .markdown-content figure img {
+  filter: brightness(0.9) contrast(1.03);
+  transition: filter 0.2s ease;
 }
 
-.markdown-content figure img {
-  margin: 0 auto 1rem;
+:global(:root:has(> head > meta[name='color-scheme'][content='dark']))
+  .markdown-content
+  figure
+  img:hover,
+:global(.dark) .markdown-content figure img:hover {
+  filter: brightness(1) contrast(1);
 }
 
-.markdown-content figure figcaption {
-  font-size: var(--font-size-sm);
-  color: var(--secondary-text-color);
-  font-style: italic;
-  font-weight: var(--font-weight-light);
-  line-height: var(--line-height-normal);
+:global(:root:has(> head > meta[name='color-scheme'][content='light']))
+  .markdown-content
+  figure
+  img {
+  filter: none;
 }
 
-/* 表格样式 - 优化可读性和视觉效果 */
+/* 表格样式 — 横向滚动容器包裹，保留技术字段原大小写，去除非交互行位移动效 */
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.75rem 0;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--background-color);
+}
+
 .markdown-content table {
   width: 100%;
   border-collapse: collapse;
-  margin: 2rem 0;
-  font-size: 0.9375rem; /* 15px - 稍小 */
-  line-height: 1.5;
-  letter-spacing: 0.01em;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  border: 1px solid var(--border-color);
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.55;
 }
 
 .markdown-content th,
 .markdown-content td {
-  padding: 1rem 1.25rem;
+  padding: 0.75rem 1rem;
   text-align: left;
   border-bottom: 1px solid var(--border-color);
-  line-height: var(--line-height-normal);
-  transition: background-color 0.2s ease;
+  vertical-align: top;
 }
 
 .markdown-content th {
   background-color: var(--surface-color);
   font-weight: var(--font-weight-semibold);
-  font-family: var(--font-family-heading);
+  font-family: var(--font-family-ui);
   color: var(--primary-text-color);
   font-size: var(--font-size-sm);
-  text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-wide);
+  white-space: nowrap;
 }
 
 .markdown-content tbody tr {
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.15s ease;
 }
 
 .markdown-content tbody tr:nth-child(even) {
@@ -381,161 +412,77 @@
 
 .markdown-content tbody tr:hover {
   background-color: var(--table-hover-bg);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
 }
 
 .markdown-content tbody tr:last-child td {
   border-bottom: none;
 }
 
-/* 水平线样式 - 增强视觉效果 */
+/* 水平分割线 — 克制的 1px 暖纸细线，移除装饰蓝点 */
 .markdown-content hr {
   border: 0;
-  height: 2px;
-  margin: 3rem 0;
-  background: linear-gradient(
-    to right,
-    transparent,
-    var(--hr-accent),
-    var(--link-color),
-    var(--hr-accent),
-    transparent
-  );
-  border-radius: 1px;
-  position: relative;
+  height: 1px;
+  margin: 2.5rem 0;
+  background-color: var(--border-color);
 }
 
-.markdown-content hr::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 20px;
-  height: 20px;
-  background: var(--link-color);
-  border-radius: 50%;
-  opacity: 0.14;
-}
-
-/* 代码高亮主题样式 - 增强视觉对比 */
-.token.comment,
-.token.prolog,
-.token.doctype,
-.token.cdata {
-  color: #6a737d;
-  font-style: italic;
-}
-
-.token.punctuation {
-  color: #d1d5db;
-}
-
-.token.property,
-.token.tag,
-.token.boolean,
-.token.number,
-.token.constant,
-.token.symbol,
-.token.deleted {
-  color: #f97316;
-}
-
-.token.selector,
-.token.attr-name,
-.token.string,
-.token.char,
-.token.builtin,
-.token.inserted {
-  color: #10b981;
-}
-
-.token.operator,
-.token.entity,
-.token.url,
-.language-css .token.string,
-.style .token.string {
-  color: #6366f1;
-}
-
-.token.atrule,
-.token.attr-value,
-.token.keyword {
-  color: #8b5cf6;
-  font-weight: 500;
-}
-
-.token.function,
-.token.class-name {
-  color: #3b82f6;
-  font-weight: 500;
-}
-
-.token.regex,
-.token.important,
-.token.variable {
-  color: #ec4899;
-}
-
-/* 响应式调整 */
+/* 移动端响应式优化 — 保持 >= 1.25× 标题阶梯，无段首缩进，无代码块双 margin */
 @media (max-width: 768px) {
-  .markdown-content p {
-    text-indent: 1.5em;
+  .markdown-content,
+  .markdown-content p,
+  .markdown-content ul,
+  .markdown-content ol,
+  .markdown-content li {
+    font-size: 1rem; /* 16px */
+    line-height: 1.75;
   }
 
   .markdown-content h1 {
-    font-size: 1.5rem; /* 24px */
+    font-size: 1.875rem; /* 30px */
+    margin-top: 2.25rem;
   }
 
   .markdown-content h2 {
-    font-size: 1.25rem; /* 20px */
+    font-size: 1.5625rem; /* 25px — 1.25× h3 */
+    margin-top: 2.25rem;
   }
 
   .markdown-content h3 {
+    font-size: 1.25rem; /* 20px — 1.25× body */
+    margin-top: 1.75rem;
+  }
+
+  .markdown-content h4 {
     font-size: 1.125rem; /* 18px */
   }
 
-  /* 移动设备代码块优化 */
+  .markdown-content a.headingAnchor {
+    opacity: 0.7;
+  }
+
   :root {
-    --code-block-padding: 1rem;
+    --code-block-padding: 0.875rem 1rem;
     --code-block-margin: 1.5rem 0;
     --code-block-font-size: 0.8125rem; /* 13px */
   }
 
-  .markdown-content [data-enhance-code-block='true'] pre,
-  .markdown-content pre,
-  .codeBlock {
-    padding: var(--code-block-padding) !important;
-    margin: var(--code-block-margin) !important;
-    font-size: var(--code-block-font-size) !important;
-    /* 确保移动设备上的触摸滚动 */
-    -webkit-overflow-scrolling: touch;
-    /* 防止代码块破坏布局 */
-    max-width: 100%;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
+  .inline-code {
+    font-size: 0.85em;
+    padding: 0.12rem 0.32rem;
+    word-break: break-word;
   }
 
-  /* 移动设备内联代码优化 */
-  .markdown-content code {
-    font-size: 0.8125em; /* 相对于移动设备基础字体大小 */
-    padding: 0.15rem 0.3rem;
-    word-break: break-all;
+  .markdown-content th,
+  .markdown-content td {
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
   }
 }
 
-/* 超小屏幕优化 */
 @media (max-width: 480px) {
   :root {
-    --code-block-padding: 0.75rem;
-    --code-block-margin: 1rem 0;
+    --code-block-padding: 0.75rem 0.875rem;
+    --code-block-margin: 1.25rem 0;
     --code-block-font-size: 0.75rem; /* 12px */
-  }
-
-  .markdown-content [data-enhance-code-block='true'] pre,
-  .markdown-content pre,
-  .codeBlock {
-    border-radius: 6px;
   }
 }

@@ -1,27 +1,39 @@
 import React from 'react';
+import Link from 'next/link';
 
 interface CCLicenseProps {
   articleUrl: string;
 }
 
 const CCLicense: React.FC<CCLicenseProps> = ({ articleUrl }) => {
+  const decodedUrl = decodeURIComponent(articleUrl);
+
   return (
-    <div
-      className="mt-16 rounded-r border border-border border-l-[3px] bg-surface p-4 text-sm leading-relaxed text-primary-text font-article"
+    <aside
+      aria-label="版权声明"
+      className="mt-12 rounded-r border border-border border-l-[3px] bg-surface p-4 sm:p-5 font-ui text-sm leading-relaxed text-primary-text space-y-2"
       style={{ borderLeftColor: 'var(--license-accent)' }}
     >
-      <div className="mb-2">
-        <span className="font-bold">本文作者：</span>
-        Michael Jiang
+      <div>
+        <span className="font-semibold text-primary-text">本文作者：</span>
+        <Link
+          href="/about"
+          className="text-link transition-colors hover:text-link-hover hover:underline"
+        >
+          Michael Jiang（麦克·蒋）
+        </Link>
       </div>
-      <div className="mb-2 break-all">
-        <span className="font-bold">本文链接：</span>
-        <a href={articleUrl} className="text-link transition-colors hover:text-link-hover hover:underline">
-          {decodeURIComponent(articleUrl)}
+      <div className="break-all">
+        <span className="font-semibold text-primary-text">本文链接：</span>
+        <a
+          href={articleUrl}
+          className="font-mono text-xs sm:text-sm text-link transition-colors hover:text-link-hover hover:underline"
+        >
+          {decodedUrl}
         </a>
       </div>
-      <div>
-        <span className="font-bold">版权声明：</span>
+      <div className="text-secondary-text">
+        <span className="font-semibold text-primary-text">版权声明：</span>
         本博客所有文章除特别声明外，均采用
         <a
           href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans"
@@ -31,9 +43,9 @@ const CCLicense: React.FC<CCLicenseProps> = ({ articleUrl }) => {
         >
           CC BY-NC-SA 4.0
         </a>
-        许可协议。转载请注明出处！
+        许可协议。转载请注明出处。
       </div>
-    </div>
+    </aside>
   );
 };
 

@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:10:00+08:00",
+  "title": "Design System: 修行码农 (vc-blog)",
+  "extensions": {
+    "colorMeta": {
+      "fountain-indigo": {
+        "role": "primary",
+        "displayName": "Fountain Indigo（钢笔靛蓝）",
+        "canonical": "oklch(42% 0.095 245)",
+        "tonalRamp": [
+          "oklch(16% 0.045 245)",
+          "oklch(25% 0.068 245)",
+          "oklch(34% 0.088 245)",
+          "oklch(42% 0.095 245)",
+          "oklch(55% 0.095 245)",
+          "oklch(68% 0.082 245)",
+          "oklch(82% 0.052 245)",
+          "oklch(94% 0.018 245)"
+        ]
+      },
+      "fountain-indigo-hover": {
+        "role": "primary",
+        "displayName": "Deep Fountain Indigo（深钢笔靛蓝）",
+        "canonical": "oklch(33% 0.082 246)",
+        "tonalRamp": [
+          "oklch(15% 0.042 246)",
+          "oklch(24% 0.064 246)",
+          "oklch(33% 0.082 246)",
+          "oklch(44% 0.086 246)",
+          "oklch(57% 0.080 246)",
+          "oklch(70% 0.066 246)",
+          "oklch(83% 0.042 246)",
+          "oklch(94% 0.015 246)"
+        ]
+      },
+      "fountain-indigo-dark": {
+        "role": "primary",
+        "displayName": "Soft Fountain Indigo（柔靛蓝 · 暗色）",
+        "canonical": "oklch(74% 0.098 243)",
+        "tonalRamp": [
+          "oklch(18% 0.040 243)",
+          "oklch(29% 0.065 243)",
+          "oklch(42% 0.088 243)",
+          "oklch(56% 0.098 243)",
+          "oklch(74% 0.098 243)",
+          "oklch(82% 0.072 243)",
+          "oklch(89% 0.042 243)",
+          "oklch(95% 0.016 243)"
+        ]
+      },
+      "fountain-indigo-dark-hover": {
+        "role": "primary",
+        "displayName": "Bright Fountain Indigo（亮柔靛蓝 · 暗色）",
+        "canonical": "oklch(81% 0.075 243)",
+        "tonalRamp": [
+          "oklch(18% 0.036 243)",
+          "oklch(30% 0.056 243)",
+          "oklch(44% 0.074 243)",
+          "oklch(58% 0.082 243)",
+          "oklch(71% 0.080 243)",
+          "oklch(81% 0.075 243)",
+          "oklch(89% 0.044 243)",
+          "oklch(95% 0.016 243)"
+        ]
+      },
+      "berry-code": {
+        "role": "secondary",
+        "displayName": "Berry Code（梅红代码）",
+        "canonical": "oklch(49% 0.165 352)",
+        "tonalRamp": [
+          "oklch(18% 0.070 352)",
+          "oklch(29% 0.115 352)",
+          "oklch(39% 0.148 352)",
+          "oklch(49% 0.165 352)",
+          "oklch(62% 0.150 352)",
+          "oklch(74% 0.115 352)",
+          "oklch(86% 0.064 352)",
+          "oklch(95% 0.020 352)"
+        ]
+      },
+      "berry-code-dark": {
+        "role": "secondary",
+        "displayName": "Soft Berry Code（柔梅红 · 暗色）",
+        "canonical": "oklch(72% 0.118 358)",
+        "tonalRamp": [
+          "oklch(18% 0.050 358)",
+          "oklch(30% 0.085 358)",
+          "oklch(44% 0.112 358)",
+          "oklch(58% 0.122 358)",
+          "oklch(72% 0.118 358)",
+          "oklch(81% 0.084 358)",
+          "oklch(89% 0.048 358)",
+          "oklch(95% 0.018 358)"
+        ]
+      },
+      "seal-vermilion": {
+        "role": "tertiary",
+        "displayName": "Seal Vermilion（印泥朱红）",
+        "canonical": "oklch(52% 0.185 26)",
+        "tonalRamp": [
+          "oklch(18% 0.070 26)",
+          "oklch(29% 0.120 26)",
+          "oklch(41% 0.162 26)",
+          "oklch(52% 0.185 26)",
+          "oklch(64% 0.158 26)",
+          "oklch(76% 0.114 26)",
+          "oklch(87% 0.062 26)",
+          "oklch(95% 0.020 26)"
+        ]
+      },
+      "seal-vermilion-dark": {
+        "role": "tertiary",
+        "displayName": "Muted Seal Vermilion（柔朱红 · 暗色）",
+        "canonical": "oklch(67% 0.135 28)",
+        "tonalRamp": [
+          "oklch(18% 0.052 28)",
+          "oklch(30% 0.090 28)",
+          "oklch(43% 0.122 28)",
+          "oklch(55% 0.138 28)",
+          "oklch(67% 0.135 28)",
+          "oklch(78% 0.098 28)",
+          "oklch(88% 0.052 28)",
+          "oklch(95% 0.018 28)"
+        ]
+      },
+      "ivory-paper": {
+        "role": "neutral",
+        "displayName": "Ivory Paper（象牙纸底）",
+        "canonical": "oklch(98% 0.008 82)",
+        "tonalRamp": [
+          "oklch(18% 0.006 82)",
+          "oklch(30% 0.009 82)",
+          "oklch(44% 0.011 82)",
+          "oklch(58% 0.012 82)",
+          "oklch(72% 0.012 82)",
+          "oklch(84% 0.011 82)",
+          "oklch(92% 0.010 82)",
+          "oklch(98% 0.008 82)"
+        ]
+      },
+      "soft-paper-card": {
+        "role": "neutral",
+        "displayName": "Soft Paper Card（柔和纸面卡片）",
+        "canonical": "oklch(98.8% 0.008 85)",
+        "tonalRamp": [
+          "oklch(18% 0.006 85)",
+          "oklch(30% 0.009 85)",
+          "oklch(44% 0.011 85)",
+          "oklch(58% 0.012 85)",
+          "oklch(72% 0.012 85)",
+          "oklch(85% 0.011 85)",
+          "oklch(93% 0.009 85)",
+          "oklch(98.8% 0.008 85)"
+        ]
+      },
+      "warm-stone-surface": {
+        "role": "neutral",
+        "displayName": "Warm Stone Surface（暖石浅底）",
+        "canonical": "oklch(95.2% 0.011 82)",
+        "tonalRamp": [
+          "oklch(18% 0.007 82)",
+          "oklch(30% 0.010 82)",
+          "oklch(44% 0.012 82)",
+          "oklch(58% 0.013 82)",
+          "oklch(72% 0.013 82)",
+          "oklch(84% 0.012 82)",
+          "oklch(91% 0.011 82)",
+          "oklch(95.2% 0.011 82)"
+        ]
+      },
+      "warm-paper-border": {
+        "role": "neutral",
+        "displayName": "Warm Paper Border（暖纸分割线）",
+        "canonical": "oklch(90.5% 0.016 78)",
+        "tonalRamp": [
+          "oklch(18% 0.008 78)",
+          "oklch(30% 0.012 78)",
+          "oklch(44% 0.015 78)",
+          "oklch(58% 0.016 78)",
+          "oklch(72% 0.017 78)",
+          "oklch(82% 0.016 78)",
+          "oklch(90.5% 0.016 78)",
+          "oklch(96% 0.009 78)"
+        ]
+      },
+      "charcoal-ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink（深炭墨）",
+        "canonical": "oklch(25.5% 0.016 248)",
+        "tonalRamp": [
+          "oklch(16% 0.010 248)",
+          "oklch(25.5% 0.016 248)",
+          "oklch(38% 0.018 248)",
+          "oklch(51% 0.016 248)",
+          "oklch(64% 0.014 248)",
+          "oklch(77% 0.010 248)",
+          "oklch(88% 0.006 248)",
+          "oklch(96% 0.003 248)"
+        ]
+      },
+      "warm-stone-ink": {
+        "role": "neutral",
+        "displayName": "Warm Stone Ink（暖石次级墨）",
+        "canonical": "oklch(45.5% 0.011 78)",
+        "tonalRamp": [
+          "oklch(17% 0.006 78)",
+          "oklch(28% 0.009 78)",
+          "oklch(37% 0.011 78)",
+          "oklch(45.5% 0.011 78)",
+          "oklch(59% 0.011 78)",
+          "oklch(73% 0.010 78)",
+          "oklch(85% 0.008 78)",
+          "oklch(95% 0.005 78)"
+        ]
+      },
+      "charcoal-paper-dark": {
+        "role": "neutral",
+        "displayName": "Charcoal Paper Dark（暖深炭纸底）",
+        "canonical": "oklch(19.5% 0.005 95)",
+        "tonalRamp": [
+          "oklch(14% 0.004 95)",
+          "oklch(19.5% 0.005 95)",
+          "oklch(28% 0.006 95)",
+          "oklch(40% 0.007 95)",
+          "oklch(55% 0.007 95)",
+          "oklch(70% 0.006 95)",
+          "oklch(84% 0.005 95)",
+          "oklch(95% 0.003 95)"
+        ]
+      },
+      "charcoal-card-dark": {
+        "role": "neutral",
+        "displayName": "Charcoal Card Dark（暗色纸面卡片）",
+        "canonical": "oklch(22% 0.007 85)",
+        "tonalRamp": [
+          "oklch(15% 0.005 85)",
+          "oklch(22% 0.007 85)",
+          "oklch(31% 0.008 85)",
+          "oklch(43% 0.008 85)",
+          "oklch(57% 0.008 85)",
+          "oklch(72% 0.007 85)",
+          "oklch(85% 0.006 85)",
+          "oklch(95% 0.004 85)"
+        ]
+      },
+      "warm-stone-dark": {
+        "role": "neutral",
+        "displayName": "Warm Stone Dark（暖石深表面）",
+        "canonical": "oklch(24% 0.007 82)",
+        "tonalRamp": [
+          "oklch(15% 0.005 82)",
+          "oklch(24% 0.007 82)",
+          "oklch(34% 0.008 82)",
+          "oklch(46% 0.009 82)",
+          "oklch(60% 0.009 82)",
+          "oklch(74% 0.008 82)",
+          "oklch(86% 0.006 82)",
+          "oklch(95% 0.004 82)"
+        ]
+      },
+      "charcoal-border-dark": {
+        "role": "neutral",
+        "displayName": "Charcoal Border Dark（暖炭分割线）",
+        "canonical": "oklch(31% 0.009 80)",
+        "tonalRamp": [
+          "oklch(16% 0.005 80)",
+          "oklch(24% 0.008 80)",
+          "oklch(31% 0.009 80)",
+          "oklch(44% 0.010 80)",
+          "oklch(58% 0.010 80)",
+          "oklch(72% 0.009 80)",
+          "oklch(85% 0.007 80)",
+          "oklch(95% 0.004 80)"
+        ]
+      },
+      "warm-rice-ink-dark": {
+        "role": "neutral",
+        "displayName": "Warm Rice Ink Dark（柔和暖米白墨）",
+        "canonical": "oklch(91.2% 0.012 84)",
+        "tonalRamp": [
+          "oklch(17% 0.006 84)",
+          "oklch(29% 0.009 84)",
+          "oklch(43% 0.011 84)",
+          "oklch(57% 0.012 84)",
+          "oklch(71% 0.013 84)",
+          "oklch(82% 0.012 84)",
+          "oklch(91.2% 0.012 84)",
+          "oklch(97% 0.007 84)"
+        ]
+      },
+      "warm-ash-ink-dark": {
+        "role": "neutral",
+        "displayName": "Warm Ash Ink Dark（暖灰次级墨 · 暗色）",
+        "canonical": "oklch(71% 0.014 82)",
+        "tonalRamp": [
+          "oklch(17% 0.007 82)",
+          "oklch(29% 0.010 82)",
+          "oklch(42% 0.012 82)",
+          "oklch(56% 0.014 82)",
+          "oklch(71% 0.014 82)",
+          "oklch(81% 0.012 82)",
+          "oklch(89% 0.009 82)",
+          "oklch(96% 0.005 82)"
+        ]
+      },
+      "code-obsidian": {
+        "role": "neutral",
+        "displayName": "Code Obsidian（墨曜代码底）",
+        "canonical": "oklch(23.5% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(23.5% 0 0)",
+          "oklch(34% 0 0)",
+          "oklch(46% 0 0)",
+          "oklch(59% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "code-obsidian-dark": {
+        "role": "neutral",
+        "displayName": "Deep Code Obsidian（深墨曜代码底）",
+        "canonical": "oklch(17% 0.004 95)",
+        "tonalRamp": [
+          "oklch(13% 0.003 95)",
+          "oklch(17% 0.004 95)",
+          "oklch(27% 0.005 95)",
+          "oklch(40% 0.006 95)",
+          "oklch(55% 0.006 95)",
+          "oklch(70% 0.005 95)",
+          "oklch(84% 0.004 95)",
+          "oklch(95% 0.002 95)"
+        ]
+      },
+      "code-mist": {
+        "role": "neutral",
+        "displayName": "Code Mist（浅雾代码字）",
+        "canonical": "oklch(87% 0 0)",
+        "tonalRamp": [
+          "oklch(16% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(41% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(69% 0 0)",
+          "oklch(79% 0 0)",
+          "oklch(87% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display / Title-1",
+        "purpose": "文章主标题、首页刊头与一级页面标题，配合 text-wrap: balance。"
+      },
+      "headline": {
+        "displayName": "Headline / Title-2",
+        "purpose": "正文二级章节标题与分页页头。"
+      },
+      "title": {
+        "displayName": "Title / Title-3",
+        "purpose": "文章列表标题、正文三级小节与评论区标题。"
+      },
+      "article": {
+        "displayName": "Article Prose",
+        "purpose": "长文技术正文与列表，宋体衬线配合 68ch–72ch 阅读列宽。"
+      },
+      "body": {
+        "displayName": "UI Body",
+        "purpose": "博客简介、文章摘要与后台常规说明。"
+      },
+      "label": {
+        "displayName": "UI Label",
+        "purpose": "导航链接、按钮标签、分类胶囊与表单标签。"
+      },
+      "mono": {
+        "displayName": "Mono & Tabular Metadata",
+        "purpose": "代码块、行内代码以及启用 tabular-nums 的 UTC 日期、文章总数与页码。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "reading",
+        "value": "0 2px 10px rgba(30, 36, 43, 0.06)",
+        "purpose": "封面缩略图悬停时的轻柔纸面抬升。"
+      },
+      {
+        "name": "card",
+        "value": "0 4px 12px -2px rgba(30, 36, 43, 0.08), 0 2px 4px -1px rgba(30, 36, 43, 0.04)",
+        "purpose": "跳到正文浮条、后台表单卡片与独立容器的轻度分离。"
+      },
+      {
+        "name": "elevated",
+        "value": "0 10px 18px -4px rgba(30, 36, 43, 0.1), 0 4px 6px -2px rgba(30, 36, 43, 0.05)",
+        "purpose": "下拉菜单、弹出提示等临时浮层。"
+      },
+      {
+        "name": "code-block",
+        "value": "0 4px 6px -1px rgba(0, 0, 0, 0.14), 0 2px 4px -1px rgba(0, 0, 0, 0.08)",
+        "purpose": "文章深色代码块与表格容器的清晰视觉锚定。"
+      },
+      {
+        "name": "article-image",
+        "value": "0 10px 15px -3px rgba(0, 0, 0, 0.14), 0 4px 6px -2px rgba(0, 0, 0, 0.08)",
+        "purpose": "文章架构图与插图的轻度纸面景深。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "链接、图片与按钮状态切换的默认缓动曲线。"
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "列表标题与导航文字颜色切换。"
+      },
+      {
+        "name": "duration-base",
+        "value": "200ms",
+        "purpose": "按钮、胶囊标签、边框与表格行背景过渡。"
+      },
+      {
+        "name": "duration-media",
+        "value": "300ms",
+        "purpose": "封面图与文章插图悬停时的轻柔缩放与投影过渡。"
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "container", "value": "960px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "后台与主要提交动作按钮，深炭墨底配象牙纸字，克制利落。",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">发布文章</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 8px 16px; border: 1px solid transparent; border-radius: 6px; background: var(--primary-text-color, #1e242b); color: var(--background-color, #faf8f5); font-family: var(--font-family-ui, 'PingFang SC', sans-serif); font-size: 14px; font-weight: 500; cursor: pointer; box-shadow: 0 2px 4px rgba(30, 36, 43, 0.08); transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), opacity 150ms ease; } .ds-btn-primary:hover { background: var(--link-color, #1e4e79); } .ds-btn-primary:focus-visible { outline: 2px solid var(--link-color, #1e4e79); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "次级操作与保存草稿按钮，象牙纸底配暖纸 1px 细边。",
+      "html": "<button type=\"button\" class=\"ds-btn-outline\">保存草稿</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 8px 16px; border: 1px solid var(--border-color, #e5dfd5); border-radius: 6px; background: var(--background-color, #faf8f5); color: var(--primary-text-color, #1e242b); font-family: var(--font-family-ui, 'PingFang SC', sans-serif); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; } .ds-btn-outline:hover { background: var(--surface-color, #f2efe9); border-color: var(--link-color, #1e4e79); color: var(--link-color, #1e4e79); } .ds-btn-outline:focus-visible { outline: 2px solid var(--link-color, #1e4e79); outline-offset: 2px; }"
+    },
+    {
+      "name": "Category Filter Pill",
+      "kind": "chip",
+      "refersTo": "category-pill",
+      "description": "首页热门分类胶囊，内含分类名与等宽对齐篇数。",
+      "html": "<a href=\"#\" class=\"ds-pill\"><span>软件架构</span><span class=\"ds-pill-count\">18</span></a>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; border-radius: 9999px; border: 1px solid var(--border-color, #e5dfd5); background: var(--surface-color, #f2efe9); color: var(--secondary-text-color, #5a564f); font-family: var(--font-family-ui, 'PingFang SC', sans-serif); font-size: 14px; text-decoration: none; transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease; } .ds-pill-count { font-family: var(--font-family-mono, 'SF Mono', monospace); font-size: 12px; font-variant-numeric: tabular-nums; opacity: 0.75; } .ds-pill:hover { border-color: var(--link-color, #1e4e79); color: var(--link-color, #1e4e79); } .ds-pill:focus-visible { outline: 2px solid var(--link-color, #1e4e79); outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "64px 顶栏导航，左侧为宋体「修」字印章与站名，右侧为图标导航与主题切换。",
+      "html": "<header class=\"ds-nav\"><div class=\"ds-nav-inner\"><a href=\"#\" class=\"ds-brand\"><span class=\"ds-seal\" aria-hidden=\"true\">修</span><span class=\"ds-brand-text\">修行码农</span></a><nav class=\"ds-nav-links\" aria-label=\"主导航\"><a href=\"#\" class=\"ds-nav-link ds-nav-link-active\" aria-current=\"page\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg><span>首页</span></a><a href=\"#\" class=\"ds-nav-link\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/></svg><span>分类</span></a><a href=\"#\" class=\"ds-nav-link\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/></svg><span>关于</span></a></nav></div></header>",
+      "css": ".ds-nav { border-bottom: 1px solid var(--border-color, #e5dfd5); background: var(--background-color, #faf8f5); } .ds-nav-inner { display: flex; align-items: center; justify-content: space-between; max-width: 960px; height: 64px; margin: 0 auto; padding: 0 24px; } .ds-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--primary-text-color, #1e242b); text-decoration: none; transition: color 150ms ease; } .ds-brand:hover { color: var(--link-color, #1e4e79); } .ds-seal { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 4px; border: 1px solid var(--border-color, #e5dfd5); background: var(--surface-color, #f2efe9); font-family: var(--font-family-heading, 'Songti SC', serif); font-size: 14px; font-weight: 700; } .ds-brand-text { font-family: var(--font-family-heading, 'Songti SC', serif); font-size: 20px; font-weight: 700; letter-spacing: 0.025em; } .ds-nav-links { display: flex; align-items: center; gap: 28px; } .ds-nav-link { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; font-family: var(--font-family-ui, 'PingFang SC', sans-serif); font-size: 14px; color: var(--secondary-text-color, #5a564f); text-decoration: none; transition: color 150ms ease; } .ds-nav-link:hover { color: var(--link-color, #1e4e79); } .ds-nav-link-active { color: var(--link-color, #1e4e79); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; } .ds-nav-link:focus-visible, .ds-brand:focus-visible { outline: 2px solid var(--link-color, #1e4e79); outline-offset: 2px; border-radius: 4px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "后台与表单单行输入框，暖纸细边搭配钢笔靛蓝焦点环。",
+      "html": "<input type=\"text\" class=\"ds-input\" placeholder=\"输入文章标题或分类…\" aria-label=\"文章标题\" />",
+      "css": ".ds-input { width: 100%; height: 36px; padding: 4px 12px; border: 1px solid var(--border-color, #e5dfd5); border-radius: 6px; background: var(--background-color, #faf8f5); color: var(--primary-text-color, #1e242b); caret-color: var(--link-color, #1e4e79); font-family: var(--font-family-ui, 'PingFang SC', sans-serif); font-size: 14px; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-input::placeholder { color: var(--secondary-text-color, #5a564f); } .ds-input:focus-visible { outline: 2px solid var(--link-color, #1e4e79); outline-offset: 1px; border-color: var(--link-color, #1e4e79); }"
+    },
+    {
+      "name": "Paper Surface Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "柔和纸面卡片容器，主要用于后台模块与独立内容面板。",
+      "html": "<section class=\"ds-card\"><h3 class=\"ds-card-title\">文章元信息</h3><p class=\"ds-card-desc\">配置规范 UTC URL slug、分类与 AI 摘要。</p></section>",
+      "css": ".ds-card { padding: 24px; border: 1px solid var(--border-color, #e5dfd5); border-radius: 12px; background: #fdfbf7; color: var(--primary-text-color, #1e242b); box-shadow: 0 4px 12px -2px rgba(30, 36, 43, 0.08), 0 2px 4px -1px rgba(30, 36, 43, 0.04); } .ds-card-title { margin: 0 0 6px; font-family: var(--font-family-heading, 'Songti SC', serif); font-size: 18px; font-weight: 600; } .ds-card-desc { margin: 0; font-family: var(--font-family-body, 'PingFang SC', sans-serif); font-size: 14px; color: var(--secondary-text-color, #5a564f); line-height: 1.6; }"
+    },
+    {
+      "name": "Pagination Bar",
+      "kind": "custom",
+      "refersTo": "pagination-active",
+      "description": "44px 触控热区的等宽数字分页栏，当前页采用深炭墨实心反白。",
+      "html": "<nav class=\"ds-pagination\" aria-label=\"文章分页\"><a href=\"#\" class=\"ds-page-btn\" aria-label=\"上一页\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 18-6-6 6-6\"/></svg></a><span class=\"ds-page-btn ds-page-active\" aria-current=\"page\">1</span><a href=\"#\" class=\"ds-page-btn\">2</a><a href=\"#\" class=\"ds-page-btn\">3</a><a href=\"#\" class=\"ds-page-btn\" aria-label=\"下一页\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 18 6-6-6-6\"/></svg></a></nav>",
+      "css": ".ds-pagination { display: flex; align-items: center; justify-content: center; gap: 4px; padding-top: 24px; border-top: 1px solid var(--border-color, #e5dfd5); } .ds-page-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 6px; font-family: var(--font-family-mono, 'SF Mono', monospace); font-size: 14px; font-variant-numeric: tabular-nums; color: var(--secondary-text-color, #5a564f); text-decoration: none; transition: background-color 150ms ease, color 150ms ease; } .ds-page-btn:hover { background: var(--surface-color, #f2efe9); color: var(--link-color, #1e4e79); } .ds-page-active, .ds-page-active:hover { background: var(--primary-text-color, #1e242b); color: var(--background-color, #faf8f5); font-weight: 600; } .ds-page-btn:focus-visible { outline: 2px solid var(--link-color, #1e4e79); outline-offset: 2px; }"
+    },
+    {
+      "name": "CC Attribution Callout",
+      "kind": "custom",
+      "refersTo": "license-box",
+      "description": "文章末尾 CC BY-NC-SA 4.0 版权落款卡，以左侧 3px 印泥朱红竖线标示出处。",
+      "html": "<aside class=\"ds-license\"><div><strong>本文作者：</strong>Michael Jiang</div><div><strong>版权声明：</strong>本站文章采用 <a href=\"#\" class=\"ds-license-link\">CC BY-NC-SA 4.0</a> 许可协议。</div></aside>",
+      "css": ".ds-license { padding: 16px; border: 1px solid var(--border-color, #e5dfd5); border-left: 3px solid var(--license-accent, #c53030); border-radius: 0 4px 4px 0; background: var(--surface-color, #f2efe9); color: var(--primary-text-color, #1e242b); font-family: var(--font-family-article, 'Songti SC', serif); font-size: 14px; line-height: 1.6; display: flex; flex-direction: column; gap: 6px; } .ds-license-link { color: var(--link-color, #1e4e79); text-decoration: none; transition: color 150ms ease; } .ds-license-link:hover { color: var(--link-hover-color, #133654); text-decoration: underline; } .ds-license-link:focus-visible { outline: 2px solid var(--link-color, #1e4e79); outline-offset: 2px; border-radius: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Editorial Technical Monograph（温润技术刊物）",
+    "overview": "修行码农（`michael-j.net`）的视觉体系源于一本耐读的中文工程专著与纸质技术刊物。它服务于十年以上的长期技术档案，让架构剖析、源码解读与工程复盘在安静、低干扰的纸墨质感中自然展开。白天呈现温和的象牙纸底与深炭墨字，夜晚平滑过渡到暖炭墨纸暗色表面，避免刺眼的纯白与纯黑对长时间深读造成视觉疲劳。\n\n整套系统以克制、温润、有书卷气为底色：导航、标签、分页与控件安静退居内容之后，通过字体体裁切换（衬线刊物标题/正文 × 无衬线界面控件 × 等宽代码与数字）、暖色 1px 细线与有节制的留白建立秩序，而非依赖装饰性卡片、霓虹渐变或重玻璃拟态来制造存在感。单人后台 `/admin` 复用同一暖纸色板，并通过 `.admin-light-scope` 锁定为专注写作的纯浅色工作台。",
+    "keyCharacteristics": [
+      "暖象牙纸浅色与暖炭墨纸暗色双主题并行（通过 CSS `light-dark()` 与系统偏好自动同步，支持无闪烁手动切换）。",
+      "衬线宋体承担刊物识别与正文叙事，系统无衬线处理导航与摘要扫描，等宽字体负责代码与对齐数字（`tabular-nums`）。",
+      "扁平纸面配合色调微差与 1px 暖色细线划分信息区块，阴影克制保留给代码块、技术插图与状态反馈。",
+      "明确排斥霓虹渐变、重玻璃拟态、高饱和营销卡片、刺眼纯黑（`#000000`）与纯白（`#ffffff`）底色。"
+    ],
+    "rules": [
+      {
+        "name": "The Paper-Not-White Rule",
+        "body": "绝不使用纯白（`#ffffff`）或纯黑（`#000000`）作为页面大面积背景或主文字色；所有中性色必须携带暖色纸张或暖炭基调。",
+        "section": "colors"
+      },
+      {
+        "name": "The One Indigo Voice Rule",
+        "body": "钢笔靛蓝（`#1e4e79` / `#79b0e3`）是交互与引导的唯一主色，克制使用于链接、焦点环、当前状态与少量刊物线饰；梅红与朱红仅限行内代码和版权/警示语义，不得扩张为营销强调色。",
+        "section": "colors"
+      },
+      {
+        "name": "The Always-Dark Code Canvas Rule",
+        "body": "无论站点处于浅色还是暗色主题，多行代码块容器保持深色墨曜表面（`color-scheme: only dark`），避免切换主题时语法高亮对比度塌陷。",
+        "section": "colors"
+      },
+      {
+        "name": "The Three-Voice Type Rule",
+        "body": "宋体只承载标题与深度叙事，无衬线只承载导航、摘要与后台表单，等宽只承载代码与结构化数字（日期/计数/页码）；绝不混用职责，也不为装饰引入额外 Web Font 拖慢首屏。",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Metadata Rule",
+        "body": "所有日期（`YYYY-MM-DD`）、文章总数、分类篇数与页码必须使用等宽字体加 `tabular-nums`，确保纵列扫描与翻页时视觉重心稳定。",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "公开阅读面的列表项、导航栏、页脚与信息区块默认零投影，依靠 1px 暖色分割线与纸面色差建立秩序；阴影只用于媒体/代码块锚定或交互悬停反馈。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do 在公开博客的所有新增或优化组件中使用语义 CSS 变量（`--background-color`、`--surface-color`、`--border-color`、`--primary-text-color`、`--secondary-text-color`、`--link-color`），确保浅暗双主题与系统偏好同步无缝工作。",
+      "Do 保持长文阅读列宽在 `68ch–72ch`（`max-w-3xl`）内，正文与标题使用宋体衬线栈，日期、计数与页码使用等宽 `tabular-nums`。",
+      "Do 为所有交互元素保留清晰的 `2px` 钢笔靛蓝 `:focus-visible` 外轮廓，并确保移动端可点击控件不小于 `44px × 44px`。",
+      "Do 将 `/admin` 后台界面限定在 `.admin-light-scope` 纯浅色作用域内，同时沿用同一套暖纸中性色与钢笔靛蓝焦点规范。"
+    ],
+    "donts": [
+      "Don't 使用纯白（`#ffffff`）、纯黑（`#000000`）作为页面大面积背景，或引入霓虹渐变、重玻璃拟态（heavy glassmorphism）与高饱和营销 Banner 破坏刊物沉静感。",
+      "Don't 为普通文章列表项或说明文字套上厚重投影卡片；优先使用 `1px` 暖纸细线、纸面色差和留白组织层级。",
+      "Don't 在文章正文中覆盖深色代码块（`color-scheme: only dark`）为浅色背景，或在正文中混用多种装饰性强调色稀释钢笔靛蓝的交互信号。",
+      "Don't 引入未使用的外部大体积中文字体包阻塞首屏渲染，或绕过系统优先字体栈导致 Windows 下回退到锯齿 `SimSun`。"
+    ]
+  }
+}

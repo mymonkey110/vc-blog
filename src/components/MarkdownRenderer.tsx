@@ -1,93 +1,105 @@
+import React, { isValidElement, type ComponentProps, type ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import Image from 'next/image';
-import type { ComponentProps } from 'react';
+import { Link2 } from 'lucide-react';
+import ArticleImage from '@/components/ArticleImage';
+import CodeBlockCopyButton from '@/components/CodeBlockCopyButton';
+import { createHeadingSlugger } from '@/utils/articleContent';
+import { cn } from '@/lib/utils';
 import styles from '@/styles/markdown.module.css';
 
-// 自定义Image组件，使用 Next.js Image 优化图片加载
+interface MarkdownAstNode {
+  type?: string;
+  tagName?: string;
+  value?: string;
+  children?: MarkdownAstNode[];
+}
+
+function extractReactText(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') {
+    return String(node);
+  }
+  if (Array.isArray(node)) {
+    return node.map(extractReactText).join('');
+  }
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    return extractReactText(node.props.children);
+  }
+  return '';
+}
+
+function isStandaloneImageParagraph(astNode?: MarkdownAstNode): boolean {
+  if (!astNode?.children?.length) return false;
+  const meaningful = astNode.children.filter(
+    (child) => !(child.type === 'text' && (!child.value || !child.value.trim())),
+  );
+  return meaningful.length === 1 && meaningful[0].tagName === 'img';
+}
+
 const CustomImage = ({
   src,
   alt,
   className,
 }: {
+  node?: MarkdownAstNode;
   src?: string | Blob;
   alt?: string;
   className?: string;
 }) => {
-  // 如果没有 src，返回 null
-  if (!src) {
-    return null;
-  }
+  if (!src) return null;
+  const imageUrl = typeof src === 'string' ? src.trim() : '';
+  if (!imageUrl) return null;
 
-  // 确保图片 URL 是字符串类型
-  const imageUrl = typeof src === 'string' ? src : '';
-
-  if (!imageUrl) {
-    return null;
-  }
-
-  // 判断是否为本地图片
   const isLocalImage = imageUrl.startsWith('/') && !imageUrl.startsWith('//');
-
-  // 判断是否为开发环境
   const isDevelopment = process.env.NODE_ENV === 'development';
 
-  // 开发环境的远程图片使用原生 img 标签，避免 DNS 解析到私有 IP 的问题
-  if (!isLocalImage && isDevelopment) {
-    return (
-      <div className={`my-8 ${className}`}>
-        <img
-          src={imageUrl}
-          alt={alt || ''}
-          className="max-w-full h-auto rounded shadow-sm"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-    );
-  }
-
-  // 生产环境或本地图片使用 Next.js Image
   return (
-    <span className={`relative w-full my-8 ${className}`}>
-      <Image
-        src={imageUrl}
-        alt={alt || ''}
-        width={0}
-        height={0}
-        sizes="100vw"
-        style={{ width: '100%', height: 'auto' }}
-        className="rounded shadow-sm"
-      />
-    </span>
+    <ArticleImage
+      src={imageUrl}
+      alt={alt || ''}
+      className={className}
+      useNativeImg={!isLocalImage && isDevelopment}
+    />
   );
 };
 
-// 服务器端安全的 pre 组件，带有数据属性用于客户端增强
-const ServerPre = ({ children, className, ...props }: ComponentProps<'pre'>) => {
-  // Extract language from the code element's className, not the pre element
+interface CodeChildProps {
+  className?: string;
+  children?: ReactNode;
+}
+
+const ServerPre = ({
+  children,
+  className,
+}: ComponentProps<'pre'> & { node?: MarkdownAstNode }) => {
   let language = '';
   let codeContent = '';
-  
-  if (children && typeof children === 'object' && 'props' in children) {
-    const codeElement = children as any;
-    const codeClassName = codeElement.props?.className || '';
-    const match = /language-(\w+)/.exec(codeClassName);
+
+  if (isValidElement<CodeChildProps>(children)) {
+    const codeClassName = children.props.className || '';
+    const match = /language-([^\s]+)/.exec(codeClassName);
     language = match ? match[1] : '';
-    codeContent = String(codeElement.props?.children || '').replace(/\n$/, '');
+    codeContent = extractReactText(children.props.children).replace(/\n$/, '');
   } else if (typeof children === 'string') {
-    // Direct string content - check if pre has language class
-    const match = /language-(\w+)/.exec(className || '');
+    const match = /language-([^\s]+)/.exec(className || '');
     language = match ? match[1] : '';
     codeContent = children.replace(/\n$/, '');
+  } else {
+    codeContent = extractReactText(children).replace(/\n$/, '');
   }
 
-  // Use SyntaxHighlighter if we have a language and code content
-  if (language && codeContent) {
-    return (
-      <div className="relative group" data-enhance-code-block="true">
+  const displayLabel = language ? language.toUpperCase() : 'CODE';
+
+  return (
+    <div className={styles.codeBlockContainer} data-enhance-code-block="true">
+      <div className={styles.codeBlockHeader}>
+        <span className={styles.codeBlockLang}>{displayLabel}</span>
+        {codeContent && <CodeBlockCopyButton code={codeContent} />}
+      </div>
+
+      {language && codeContent ? (
         <SyntaxHighlighter
           language={language}
           style={vscDarkPlus}
@@ -109,15 +121,12 @@ const ServerPre = ({ children, className, ...props }: ComponentProps<'pre'>) => 
         >
           {codeContent}
         </SyntaxHighlighter>
-      </div>
-    );
-  }
-
-  // Fallback to regular pre element
-  return (
-    <pre className={`${className || ''} relative group`} data-enhance-code-block="true" {...props}>
-      {children}
-    </pre>
+      ) : (
+        <pre className={styles.plainCodePre}>
+          <code className={styles.plainCode}>{codeContent}</code>
+        </pre>
+      )}
+    </div>
   );
 };
 
@@ -127,21 +136,27 @@ interface MarkdownRendererProps {
 }
 
 /**
- * Markdown渲染组件 - 纯服务器端渲染版本
- * 使用 react-markdown 替代 next-mdx-remote
- * SEO优化，代码高亮和复制功能通过客户端脚本增强实现
+ * Markdown 渲染组件 — 面向长文技术阅读优化（稳定章节锚点、高对比可复制代码块、架构图放大、宽表滚动）
  */
 const MarkdownRenderer = ({ content, className = '' }: MarkdownRendererProps) => {
+  const nextSlug = createHeadingSlugger();
+
   return (
-    <div className={`${styles['markdown-content']} ${className} font-article`}>
+    <div className={cn(styles['markdown-content'], className, 'font-article')}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
           pre: ServerPre,
-          code: ({ className, children, ...props }: ComponentProps<'code'>) => {
-            const match = /language-(\w+)/.exec(className || '');
+          code: ({
+            node: _node,
+            className: codeClassName,
+            children,
+            ...props
+          }: ComponentProps<'code'> & { node?: MarkdownAstNode }) => {
+            void _node;
+            const match = /language-([^\s]+)/.exec(codeClassName || '');
             return match ? (
-              <code className={className} {...props}>
+              <code className={codeClassName} {...props}>
                 {children}
               </code>
             ) : (
@@ -150,7 +165,73 @@ const MarkdownRenderer = ({ content, className = '' }: MarkdownRendererProps) =>
               </code>
             );
           },
+          h2: ({
+            node: _node,
+            children,
+            className: headingClass,
+            ...props
+          }: ComponentProps<'h2'> & { node?: MarkdownAstNode }) => {
+            void _node;
+            const text = extractReactText(children).trim();
+            const id = nextSlug(text);
+            return (
+              <h2 id={id} className={cn(styles.headingWithAnchor, headingClass)} {...props}>
+                <span>{children}</span>
+                <a
+                  href={`#${id}`}
+                  aria-label={`定位到章节：${text}`}
+                  className={styles.headingAnchor}
+                >
+                  <Link2 className="size-4" strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </h2>
+            );
+          },
+          h3: ({
+            node: _node,
+            children,
+            className: headingClass,
+            ...props
+          }: ComponentProps<'h3'> & { node?: MarkdownAstNode }) => {
+            void _node;
+            const text = extractReactText(children).trim();
+            const id = nextSlug(text);
+            return (
+              <h3 id={id} className={cn(styles.headingWithAnchor, headingClass)} {...props}>
+                <span>{children}</span>
+                <a
+                  href={`#${id}`}
+                  aria-label={`定位到小节：${text}`}
+                  className={styles.headingAnchor}
+                >
+                  <Link2 className="size-3.5" strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              </h3>
+            );
+          },
+          p: ({
+            node,
+            children,
+            ...props
+          }: ComponentProps<'p'> & { node?: MarkdownAstNode }) => {
+            if (isStandaloneImageParagraph(node)) {
+              return <>{children}</>;
+            }
+            return <p {...props}>{children}</p>;
+          },
           img: CustomImage,
+          table: ({
+            node: _node,
+            children,
+            ...props
+          }: ComponentProps<'table'> & { node?: MarkdownAstNode }) => {
+            void _node;
+            return (
+              <div className={styles.tableWrapper}>
+                <table {...props}>{children}</table>
+              </div>
+            );
+          },
         }}
       >
         {content}
